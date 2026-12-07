@@ -201,14 +201,7 @@ Add the TensorBoard success-rate curve here: `assets/learning_curve.png`.
 - **Simulation only.** Nothing here has been tested on a real arm.
 - **Setup notes.** Gymnasium-Robotics is not officially supported on Windows. MuJoCo 4.x is incompatible with the current Gymnasium-Robotics, so the requirements pin `mujoco<4`.
 
-## Ideas for extending it
-
-- Voice commands: speech recognition (for example Whisper or NeMo ASR) in front of the parser, and text-to-speech replies.
-- Multi-turn dialogue: follow-ups like "a bit more to the left" and clarifying questions for unclear commands.
-- Multiple objects and a second table, with a parser that extracts the action, object and destination.
-- Experiments: HER on vs. off, SAC vs. TD3, and success rate against target distance.
-
----
+--
 
 ## References
 
