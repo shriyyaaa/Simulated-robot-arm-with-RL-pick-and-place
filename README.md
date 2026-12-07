@@ -201,7 +201,7 @@ Add the TensorBoard success-rate curve here: `assets/learning_curve.png`.
 - **Simulation only.** Nothing here has been tested on a real arm.
 - **Setup notes.** Gymnasium-Robotics is not officially supported on Windows. MuJoCo 4.x is incompatible with the current Gymnasium-Robotics, so the requirements pin `mujoco<4`.
 
---
+---
 
 ## References
 
