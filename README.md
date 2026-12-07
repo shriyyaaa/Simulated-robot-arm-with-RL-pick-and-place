@@ -179,14 +179,18 @@ python evaluate.py --model models/best_model.zip --env FetchPickAndPlace-v4 --ep
 
 ## Results
 
-> Fill these in with your own measured numbers.
-
 | Measure | Result |
 |---|---|
-| Pick-and-place success rate (`evaluate.py`, N = ___ episodes) | ___ % |
-| Training steps for the arm policy | ___ |
-| Language model validation accuracy (synthetic) | ___ % |
-| Language model on hand-written test phrases (`nlu.py`) | ___ / ___ understood |
+| Pick-and-place success rate (`evaluate.py`, 100 episodes) | **99.0 %** (99 / 100) |
+| Language model on hand-written commands (`test_nlu.py`, 20 sentences) | **95 %** fully correct (19 / 20) |
+| Unrelated sentences correctly rejected (`test_nlu.py`, 8 sentences) | **100 %** (8 / 8) |
+| Training steps for the arm policy | 300000 |
+
+Notes on how to read these numbers:
+
+- The 99 % success rate uses the environment's own random targets (on the table and in the air), not typed commands, and a single trained policy over 100 fresh episodes. The saved model was picked as the best checkpoint during training, so the true rate on new episodes may be slightly lower. A larger number of episodes and several training seeds would give a tighter estimate.
+- The one language-model miss (`"carry the block over to the right and raise it"`) was predicted correctly (right, in the air), but its confidence (0.53) fell below the 0.6 threshold, so the demo asked the user to rephrase instead of acting. The test set is small (28 sentences), so treat it as a sanity check, not a benchmark.
+- The test sentences were written separately from the training templates, so they are not drawn from the training data.
 
 Add the TensorBoard success-rate curve here: `assets/learning_curve.png`.
 
@@ -200,6 +204,13 @@ Add the TensorBoard success-rate curve here: `assets/learning_curve.png`.
 - **Synthetic language data.** The model handles typos and reworded commands it has similar examples of, but free-form language far from the templates can be misread. Plain "high" is less reliable than "very high".
 - **Simulation only.** Nothing here has been tested on a real arm.
 - **Setup notes.** Gymnasium-Robotics is not officially supported on Windows. MuJoCo 4.x is incompatible with the current Gymnasium-Robotics, so the requirements pin `mujoco<4`.
+
+## Ideas for extending it
+
+- Voice commands: speech recognition (for example Whisper or NeMo ASR) in front of the parser, and text-to-speech replies.
+- Multi-turn dialogue: follow-ups like "a bit more to the left" and clarifying questions for unclear commands.
+- Multiple objects and a second table, with a parser that extracts the action, object and destination.
+- Experiments: HER on vs. off, SAC vs. TD3, and success rate against target distance.
 
 ---
 
